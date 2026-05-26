@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Analyzer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ════════ HEADER ════════ -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-title">AI Resume Analyzer</div>
+        <div class="logo-sub">Powered by ATS Intelligence</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ════════ MAIN ════════ -->
+<main>
+
+  <!-- Hero -->
+  <div class="card glass hero">
+    <div class="hero-badge">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+      </svg>
+      Smart ATS Analysis
+    </div>
+    <h1>Optimize Your Resume with AI</h1>
+    <p>Upload your resume and get instant ATS score, skill analysis, missing skills, and professional tips.</p>
+  </div>
+
+  <!-- Upload + Preview -->
+  <div class="grid-2">
+
+    <!-- Upload Card -->
+    <div class="card glass delay-1">
+      <div class="card-header">
+        <div class="card-icon blue">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+          </svg>
+        </div>
+        <h2 class="card-title">Upload Resume</h2>
+      </div>
+
+      <div class="upload-zone" id="uploadZone"
+           onclick="document.getElementById('fileInput').click()"
+           ondragover="handleDragOver(event)"
+           ondragleave="handleDragLeave()"
+           ondrop="handleDrop(event)">
+        <input type="file" id="fileInput" accept=".pdf,.docx" style="display:none" onchange="handleFileInput(event)" />
+
+        <div id="uploadDefault">
+          <div class="upload-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+            </svg>
+          </div>
+          <p class="upload-text">Drag &amp; drop your resume</p>
+          <p class="upload-sub">or click to browse files</p>
+          <div class="file-tags">
+            <span class="file-tag">PDF</span>
+            <span class="file-tag">DOCX</span>
+          </div>
+        </div>
+
+        <div id="uploadSelected" class="file-selected" style="display:none">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#22c55e" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <div class="fname" id="fileName">—</div>
+          <div class="fsize" id="fileSize">—</div>
+        </div>
+      </div>
+
+      <div id="progressWrap" class="progress-wrap" style="display:none">
+        <div class="progress-label">
+          <span>Analyzing resume…</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <button class="btn-analyze" id="analyzeBtn" onclick="handleAnalyze()">Select a File First</button>
+    </div>
+
+    <!-- Sample Resume Preview -->
+    <div class="card glass delay-1">
+      <div class="card-header">
+        <div class="card-icon purple">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <h2 class="card-title">Sample Resume Preview</h2>
+      </div>
+      <div class="dummy-resume">
+        <div class="rname">Alex Johnson</div>
+        <div class="rcontact">alex@email.com · portfolio.alexj.dev</div>
+
+        <div class="rsec">SUMMARY</div>
+        <p>Software engineering student with hands-on experience in web development, Python scripting, and SQL databases. Passionate about building clean, efficient solutions.</p>
+
+        <div class="rsec">SKILLS</div>
+        <p>HTML · CSS · JavaScript · Python · SQL · Git · Linux · Communication · Problem Solving · Teamwork</p>
+
+        <div class="rsec">EXPERIENCE</div>
+        <p><strong>Web Dev Intern · TechCorp · Jun–Aug 2024</strong></p>
+        <p>• Built responsive landing pages reducing bounce rate by 18%</p>
+        <p>• Automated data reports saving 5 hours/week using Python scripts</p>
+        <p>• Collaborated with design team in Agile sprints</p>
+
+        <div class="rsec">PROJECTS</div>
+        <p><strong>Student Expense Tracker</strong></p>
+        <p>• Full-stack app with Python Flask + SQLite, 200+ active users</p>
+        <p><strong>Portfolio Website</strong></p>
+        <p>• Responsive personal site with HTML, CSS, JavaScript — 98 Lighthouse score</p>
+
+        <div class="rsec">EDUCATION</div>
+        <p>B.S. Computer Science · State University · 2025 · GPA 3.7</p>
+
+        <div class="rsec">CERTIFICATIONS</div>
+        <p>Google IT Support Professional · Python for Everybody (Coursera)</p>
+      </div>
+      <p class="dummy-note">Sample resume used for demonstration</p>
+    </div>
+  </div>
+
+  <!-- Hidden print header (only visible when printing) -->
+  <div class="print-header" style="display:none">
+    <div class="print-header-left">
+      <h1>AI Resume Analyzer — Report</h1>
+      <p id="printFileName">Resume</p>
+    </div>
+    <div class="print-header-right">
+      <div>Built by Sindhupriya Dharavath</div>
+      <div id="printDate"></div>
+    </div>
+  </div>
+
+  <!-- Results (shown after analysis) -->
+  <div id="results">
+
+    <!-- Export bar -->
+    <div class="export-bar glass">
+      <div class="export-bar-left">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+        <div>
+          <div class="export-bar-text">Analysis Complete — <span id="exportFileName">Resume</span></div>
+          <div class="export-bar-sub">ATS Score: 74/100 · 10 skills found · 6 improvements suggested</div>
+        </div>
+      </div>
+      <button class="btn-export" onclick="exportPDF()">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+        </svg>
+        Download PDF Report
+      </button>
+    </div>
+
+    <!-- Row 1: ATS Score + Skills + Missing -->
+    <div class="grid-3">
+
+      <!-- ATS Score -->
+      <div class="card glass delay-1">
+        <div class="card-header">
+          <div class="card-icon blue">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/>
+            </svg>
+          </div>
+          <h2 class="card-title">ATS Score</h2>
+        </div>
+
+        <div class="score-wrap">
+          <svg class="score-svg" width="120" height="120" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="45" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+            <circle id="scoreCircle" cx="60" cy="60" r="45" fill="none"
+              stroke="#3b82f6" stroke-width="10" stroke-linecap="round"
+              stroke-dasharray="283" stroke-dashoffset="283"
+              transform="rotate(-90 60 60)"/>
+            <text x="60" y="56" text-anchor="middle" font-size="26" font-weight="800" fill="#1e293b" font-family="Inter,sans-serif">74</text>
+            <text x="60" y="70" text-anchor="middle" font-size="11" fill="#94a3b8" font-family="Inter,sans-serif">/100</text>
+          </svg>
+          <span class="score-label good">Good</span>
+        </div>
+
+        <div class="sub-bars">
+          <div>
+            <div class="sub-bar-label"><span>Keywords Match</span><span>78%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="78"></div></div>
+          </div>
+          <div>
+            <div class="sub-bar-label"><span>Formatting</span><span>85%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="85"></div></div>
+          </div>
+          <div>
+            <div class="sub-bar-label"><span>Readability</span><span>70%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="70"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills Detected -->
+      <div class="card glass delay-2">
+        <div class="card-header">
+          <div class="card-icon green">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h2 class="card-title">Skills Detected</h2>
+          <span class="card-badge badge-green">10 found</span>
+        </div>
+        <div class="skill-tags">
+          <span class="stag" style="background:#fff7ed;color:#c2410c;border-color:#fed7aa">HTML</span>
+          <span class="stag" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe">CSS</span>
+          <span class="stag" style="background:#fefce8;color:#a16207;border-color:#fde68a">JavaScript</span>
+          <span class="stag" style="background:#f0fdf4;color:#15803d;border-color:#bbf7d0">Python</span>
+          <span class="stag" style="background:#faf5ff;color:#7e22ce;border-color:#e9d5ff">SQL</span>
+          <span class="stag" style="background:#fdf2f8;color:#be185d;border-color:#fbcfe8">Communication</span>
+          <span class="stag" style="background:#eef2ff;color:#3730a3;border-color:#c7d2fe">Problem Solving</span>
+          <span class="stag" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">Teamwork</span>
+          <span class="stag" style="background:#fef2f2;color:#b91c1c;border-color:#fecaca">Git</span>
+          <span class="stag" style="background:#ecfeff;color:#0e7490;border-color:#a5f3fc">Linux</span>
+        </div>
+      </div>
+
+      <!-- Missing Skills -->
+      <div class="card glass delay-3">
+        <div class="card-header">
+          <div class="card-icon orange">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+            </svg>
+          </div>
+          <h2 class="card-title">Missing Skills</h2>
+        </div>
+        <p class="missing-desc">Recommended for software engineering roles</p>
+        <div class="missing-list">
+
+          <div class="miss-item">
+            <div class="miss-icon" style="background:linear-gradient(135deg,#2563eb,#38bdf8)">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </div>
+            <span class="miss-name">React.js</span>
+            <span class="miss-arrow"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
+          </div>
+
+          <div class="miss-item">
+            <div class="miss-icon" style="background:linear-gradient(135deg,#16a34a,#34d399)">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <span class="miss-name">Node.js</span>
+            <span class="miss-arrow"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
+          </div>
+
+          <div class="miss-item">
+            <div class="miss-icon" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <span class="miss-name">Data Structures</span>
+            <span class="miss-arrow"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
+          </div>
+
+          <div class="miss-item">
+            <div class="miss-icon" style="background:linear-gradient(135deg,#ea580c,#fbbf24)">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <span class="miss-name">REST APIs</span>
+            <span class="miss-arrow"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
+          </div>
+
+          <div class="miss-item">
+            <div class="miss-icon" style="background:linear-gradient(135deg,#1d4ed8,#60a5fa)">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <span class="miss-name">TypeScript</span>
+            <span class="miss-arrow"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
+          </div>
+
+          <div class="miss-item">
+            <div class="miss-icon" style="background:linear-gradient(135deg,#0f766e,#2dd4bf)">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <span class="miss-name">CI/CD Pipelines</span>
+            <span class="miss-arrow"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Tips + Strengths -->
+    <div class="grid-2">
+
+      <!-- Tips -->
+      <div class="card glass delay-4">
+        <div class="card-header">
+          <div class="card-icon yellow">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+            </svg>
+          </div>
+          <h2 class="card-title">Resume Improvement Tips</h2>
+        </div>
+        <div class="tips-list">
+
+          <div class="tip-item">
+            <div class="tip-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            </div>
+            <p class="tip-text">Add measurable achievements (e.g. improved performance by 40%)</p>
+          </div>
+
+          <div class="tip-item">
+            <div class="tip-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <p class="tip-text">Use strong action verbs: Built, Designed, Optimized, Led</p>
+          </div>
+
+          <div class="tip-item">
+            <div class="tip-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+            </div>
+            <p class="tip-text">Include links to your portfolio or live project demos</p>
+          </div>
+
+          <div class="tip-item">
+            <div class="tip-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <p class="tip-text">Quantify your impact — numbers stand out to recruiters</p>
+          </div>
+
+          <div class="tip-item">
+            <div class="tip-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </div>
+            <p class="tip-text">Add technical keywords relevant to the job description</p>
+          </div>
+
+          <div class="tip-item">
+            <div class="tip-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </div>
+            <p class="tip-text">Ensure consistent formatting and clean whitespace throughout</p>
+          </div>
+
+          <div class="tip-item">
+            <div class="tip-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+            </div>
+            <p class="tip-text">Tailor your resume specifically for each job application</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Strengths -->
+      <div class="card glass delay-5">
+        <div class="card-header">
+          <div class="card-icon green">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+            </svg>
+          </div>
+          <h2 class="card-title">Resume Strengths</h2>
+        </div>
+        <p class="missing-desc">Positive highlights identified in your resume</p>
+        <div class="strength-list">
+
+          <div class="str-item">
+            <div class="str-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#d97706" stroke-width="2" width="15" height="15"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg></div>
+            <span class="str-text">Strong technical profile with diverse skills</span>
+            <span class="str-check"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+          </div>
+
+          <div class="str-item">
+            <div class="str-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#2563eb" stroke-width="2" width="15" height="15"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+            <span class="str-text">Good project experience demonstrated</span>
+            <span class="str-check"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+          </div>
+
+          <div class="str-item">
+            <div class="str-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#16a34a" stroke-width="2" width="15" height="15"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+            <span class="str-text">ATS-friendly structure detected</span>
+            <span class="str-check"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+          </div>
+
+          <div class="str-item">
+            <div class="str-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#7c3aed" stroke-width="2" width="15" height="15"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></div>
+            <span class="str-text">Clear professional summary section</span>
+            <span class="str-check"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+          </div>
+
+          <div class="str-item">
+            <div class="str-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#0f766e" stroke-width="2" width="15" height="15"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+            <span class="str-text">Contact information properly formatted</span>
+            <span class="str-check"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>
+          </div>
+
+        </div>
+
+        <div class="str-bars">
+          <div>
+            <div class="sub-bar-label"><span>Technical Skills</span><span>82%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="82" style="background:linear-gradient(90deg,#2563eb,#60a5fa)"></div></div>
+          </div>
+          <div>
+            <div class="sub-bar-label"><span>Experience Quality</span><span>68%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="68" style="background:linear-gradient(90deg,#7c3aed,#a78bfa)"></div></div>
+          </div>
+          <div>
+            <div class="sub-bar-label"><span>Overall Strength</span><span>75%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="75" style="background:linear-gradient(90deg,#16a34a,#34d399)"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA (shown before analysis) -->
+  <div id="ctaHolder" class="cta-placeholder glass">
+    <div class="cta-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+      </svg>
+    </div>
+    <div class="cta-title">Your analysis will appear here</div>
+    <p class="cta-sub">Upload your resume and click Analyze to see ATS score, skills, and improvement tips.</p>
+  </div>
+
+</main>
+
+<!-- ════════ FOOTER ════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <div class="footer-logo-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="14" height="14">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+      </div>
+      <span class="footer-brand">AI Resume Analyzer</span>
+    </div>
+    <p class="footer-credit">Built by <span>Sindhupriya Dharavath</span></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
